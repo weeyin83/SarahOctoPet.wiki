@@ -1,3 +1,4 @@
+To deploy Bicep template files from Octopus Deploy to Azure we need to package them inside a ZIP file.  Once in a ZIP file we can upload them into the Octopus Library and call them during the deployment process. 
 
 # Create Azure Resource Group
 
@@ -5,12 +6,8 @@
 To deploy the Bicep modules and template file we use an Azure Script step within an Octopus Runbook. 
 
 We associate the ZIP file that we created with our Bicep files. 
+And run the following script: 
 
-# Process Variables
-$filePath = $OctopusParameters["Octopus.Action.Package[OctoBicepFiles].ExtractedPath"]
-
-# Change Directory to extracted package
-cd $filePath
-
-# Deploy Bicep Template
-az deployment group create --resource-group $OctopusParameters["Azure.Environment.ResourceGroup.Name"] --template-file octopetshop.bicep --parameters buildNumber=$buildNumber planName=$ASPName planSku=$OctopusParameters["Azure.WebApp.Sku.Code"] productwebSiteName=$OctopusParameters["Project.ProductService.Name"] shoppingwebSiteName=$OctopusParameters["Project.ShoppingCartService.Name"] frontwebSiteName=$OctopusParameters["Project.WebApp.Name"] startFWIpAddress=$startFWIpAddress endFWIpAddress=$endFWIpAddress databaseName=$OctopusParameters["Project.Database.Name"] sqlServerName=$OctopusParameters["Azure.SQL.Server.Name"] sqlAdministratorLogin=$OctopusParameters["Azure.SQL.Server.Admin.Username"] sqlAdministratorLoginPassword=$OctopusParameters["Azure.SQL.Server.Admin.Password"]  
+`$filePath = $OctopusParameters["Octopus.Action.Package[OctoBicepFiles].ExtractedPath"]`
+`cd $filePath`
+`az deployment group create --resource-group $AzureResourceGroup --template-file octopetshop.bicep --parameters buildNumber=$buildNumber planName=$planName planSku=$planSku productwebSiteName=$productwebSiteName shoppingwebSiteName=$shoppingwebSiteName frontwebSiteName=$frontwebSiteName startFWIpAddress=$startFWIpAddress endFWIpAddress=$endFWIpAddress databaseName=$databaseName sqlServerName=$sqlServerName sqlAdministratorLogin=$sqlAdministratorLogin sqlAdministratorLoginPassword=$sqlAdministratorLoginPassword `
