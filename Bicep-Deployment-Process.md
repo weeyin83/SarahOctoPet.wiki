@@ -1,6 +1,13 @@
 To deploy Bicep template files from Octopus Deploy to Azure we need to package them inside a ZIP file.  Once in a ZIP file we can upload them into the Octopus Library and call them during the deployment process. 
 
 # Create Azure Resource Group
+As with any deployment of resources to Azure we need to start with the creation of an Azure resource group. 
+
+We use the following command: 
+
+`az group create -l $location -n $resourcegroupname`
+
+We pull in variables from the Octopus Variable library. 
 
 # Deploy Bicep instructions
 To deploy the Bicep modules and template file we use an Azure Script step within an Octopus Runbook. 
