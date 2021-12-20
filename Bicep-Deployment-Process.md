@@ -8,11 +8,14 @@ To deploy the Bicep modules and template file we use an Azure Script step within
 We associate the ZIP file that we created with our Bicep files. 
 And run the following three lines: 
 
-This references the ZIP file
+* This references the ZIP file:
+
 `$filePath = $OctopusParameters["Octopus.Action.Package[OctoBicepFiles].ExtractedPath"]`
 
-This changes directory
+* This changes directory:
+
 `cd $filePath`
 
-This the Bicep deployment command, where we references the Bicep file and parameters.  We are calling variables that are stored within the Octopus variable library
+* This the Bicep deployment command, where we references the Bicep file and parameters.  We are calling variables that are stored within the Octopus variable library:
+
 `az deployment group create --resource-group $AzureResourceGroup --template-file octopetshop.bicep --parameters buildNumber=$buildNumber planName=$planName planSku=$planSku productwebSiteName=$productwebSiteName shoppingwebSiteName=$shoppingwebSiteName frontwebSiteName=$frontwebSiteName startFWIpAddress=$startFWIpAddress endFWIpAddress=$endFWIpAddress databaseName=$databaseName sqlServerName=$sqlServerName sqlAdministratorLogin=$sqlAdministratorLogin sqlAdministratorLoginPassword=$sqlAdministratorLoginPassword `
